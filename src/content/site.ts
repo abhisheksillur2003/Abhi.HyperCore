@@ -31,7 +31,7 @@ export const site: SiteConfig = {
   location: "Bangalore, India",
   availability: "Open to full-time software roles",
   resumeUrl: "/resume.pdf",
-  url: "https://abhi-hypercore.vercel.app",
+  url: "https://abhisheksillur2003.github.io/Abhi.HyperCore",
 
   socials: [
     {

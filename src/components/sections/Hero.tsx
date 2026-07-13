@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { HeroCanvas } from "@/components/three/HeroCanvas";
 import { EASE } from "@/lib/motion";
+import { assetPath } from "@/lib/asset";
 
 function RotatingRole() {
   const [index, setIndex] = useState(0);
@@ -103,7 +104,7 @@ export function Hero() {
             </Magnetic>
             <Magnetic strength={0.3}>
               <a
-                href={site.resumeUrl}
+                href={assetPath(site.resumeUrl)}
                 className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-sm font-medium text-cool-gray transition-colors hover:border-slate-800 hover:text-white"
               >
                 <Download className="h-4 w-4" />

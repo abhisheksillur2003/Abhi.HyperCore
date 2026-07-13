@@ -30,14 +30,39 @@ export function Contact() {
   } = useForm<ContactInput>({ resolver: zodResolver(contactSchema) });
 
   const onSubmit = async (data: ContactInput) => {
+    // Honeypot: bots fill this hidden field — pretend success, store nothing.
+    if (data.company) {
+      setStatus("success");
+      reset();
+      return;
+    }
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
     setStatus("loading");
     try {
-      const res = await fetch("/api/contact", {
+      if (!supabaseUrl || !supabaseKey) throw new Error("Supabase not configured");
+
+      // Insert straight into Supabase from the browser. Safe because the
+      // publishable key is RLS-gated (insert-only, no read) — this is the
+      // static-hosting equivalent of the old server route.
+      const res = await fetch(`${supabaseUrl}/rest/v1/contacts`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          subject: data.subject,
+          message: data.message,
+        }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) throw new Error("Insert failed");
       setStatus("success");
       reset();
     } catch {

@@ -30,19 +30,18 @@ export const baseMetadata: Metadata = {
     title: `${site.brand} · ${site.name}`,
     description,
     siteName: site.brand,
+    images: [{ url: `${site.url}/og.png`, width: 1200, height: 630, alt: site.brand }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.brand} · ${site.name}`,
     description,
+    images: [`${site.url}/og.png`],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
 };
 

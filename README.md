@@ -82,14 +82,15 @@ The token structure is authored for a future light theme via `[data-theme="light
 
 ## ✦ Contact form → Supabase
 
-The form (`src/components/sections/Contact.tsx`) posts to `POST /api/contact`, which:
+The form (`src/components/sections/Contact.tsx`):
 
-1. Validates with a shared Zod schema (`src/lib/contact-schema.ts`).
+1. Validates with a Zod schema (`src/lib/contact-schema.ts`) via react-hook-form.
 2. Drops bot submissions via a honeypot field.
-3. **Saves the submission to Supabase** (table `public.contacts`) through the REST API using
-   the publishable key, gated by Row-Level Security.
-4. Optionally also emails a copy via [Resend](https://resend.com) if those env vars are set.
-5. If neither is configured, runs in **demo mode** so the UX works with zero setup.
+3. **Saves the submission straight to Supabase** (table `public.contacts`) from the browser,
+   through the REST API using the publishable key, gated by Row-Level Security.
+
+Because the insert happens client-side, the site needs no server — which is what makes it
+deployable as a fully static site (GitHub Pages).
 
 ### Supabase setup
 
@@ -104,17 +105,8 @@ insert-only public policy**: anyone can submit the form, but the data can only b
 Supabase dashboard (Table Editor → `contacts`) or with the service_role key — never through the
 public API. The insert policy also validates email format and field lengths at the database layer.
 
-> Never put the `service_role` key in a `NEXT_PUBLIC_*` variable. The publishable/anon key is the
-> only key this project needs, and it is designed to be public.
-
-### Email notification (optional)
-
-```bash
-# .env.local
-RESEND_API_KEY=your_key
-CONTACT_TO=you@example.com
-CONTACT_FROM="Portfolio <onboarding@resend.dev>"   # optional
-```
+> The publishable/anon key is meant to be public (it ships in the client bundle and is gated by
+> RLS). Never put the `service_role` key in a `NEXT_PUBLIC_*` variable.
 
 ## ✦ Architecture
 
@@ -125,8 +117,7 @@ src/
 │  ├─ page.tsx                # homepage — composes sections
 │  ├─ globals.css             # design tokens (@theme) + base + utilities
 │  ├─ projects/[slug]/page.tsx# deep project detail (SSG + per-page metadata)
-│  ├─ api/contact/route.ts    # validated contact endpoint (Supabase + Resend)
-│  ├─ sitemap.ts · robots.ts · opengraph-image.tsx · icon.svg · not-found.tsx
+│  ├─ sitemap.ts · robots.ts · icon.svg · not-found.tsx
 ├─ components/
 │  ├─ ui/        # Button, Badge, Tag, Container, SpotlightCard, SectionHeading
 │  ├─ layout/    # Navbar, Footer
@@ -151,18 +142,27 @@ IntersectionObserver.
 - Animations use transform/opacity only; `optimizePackageImports` trims icon/motion imports.
 - Images go through `next/image` (AVIF/WebP, responsive `sizes`).
 
-## ✦ Deployment (Vercel)
+## ✦ Deployment (GitHub Pages)
 
-1. Push this repo to GitHub.
-2. Import it at [vercel.com/new](https://vercel.com/new) — the framework auto-detects as Next.js.
-3. (Optional) add the Resend env vars above under **Project → Settings → Environment Variables**.
-4. Deploy. Update `site.url` to your final domain and redeploy so SEO metadata + sitemap are correct.
+This is a **static export** (`output: "export"` in `next.config.ts`) — `npm run build` writes a
+plain HTML/CSS/JS site to `out/`, which GitHub Pages serves directly (no server needed).
 
-Any Node host works too:
+A workflow at `.github/workflows/deploy.yml` builds and deploys automatically on every push to
+`main`. To turn it on once:
 
-```bash
-npm run build && npm run start
-```
+1. Push to GitHub.
+2. In the repo, go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push again (or re-run the workflow). Your site goes live at
+   `https://<user>.github.io/<repo>/`.
+
+Notes:
+- `NEXT_PUBLIC_BASE_PATH` is set to `/<repo>` in the workflow because project sites live on a
+  sub-path. For a user site (`<user>.github.io`) or a custom domain, set it to empty.
+- The Supabase env vars are in the workflow (publishable key — safe to commit). Update
+  `site.url` in `src/content/site.ts` if your final URL differs.
+
+Prefer a Node host (Vercel/Netlify)? Remove `output: "export"` / `basePath` from
+`next.config.ts` and deploy the repo directly — the contact form works the same either way.
 
 ## ✦ License
 
