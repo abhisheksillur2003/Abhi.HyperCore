@@ -30,7 +30,7 @@ const principles = [
 
 const stats = [
   { value: "150+", label: "Students mentored" },
-  { value: "2", label: "Projects shipped" },
+  { value: "3", label: "Projects shipped" },
   { value: "3", label: "Certifications" },
   { value: "7.4", label: "CGPA / 10" },
 ];

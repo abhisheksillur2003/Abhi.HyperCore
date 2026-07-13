@@ -10,6 +10,43 @@ import type { Project } from "@/types/content";
 
 export const projects: Project[] = [
   {
+    slug: "cognify-store",
+    title: "Cognify Store",
+    tagline: "A simple, responsive e-commerce website with product browsing, cart, and checkout.",
+    year: "2025",
+    category: "Web Development / E-Commerce",
+    featured: true,
+    cover:
+      "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1600&q=80",
+    accent: "#3b82f6",
+    stack: ["HTML", "CSS", "JavaScript"],
+    problem:
+      "Online shoppers expect a store that's fast and clear — browse products, add what they want to a cart, and check out — without heavy frameworks or clunky pages getting in the way.",
+    solution:
+      "Cognify Store is a responsive e-commerce website built with plain HTML, CSS, and JavaScript: a product catalog you can browse and filter, a shopping cart that remembers your items, and a simple checkout flow.",
+    architecture:
+      "Product data drives a dynamically rendered catalog through the DOM. Cart state is managed in JavaScript and persisted in the browser's localStorage, so items survive a page refresh — all with no framework and no backend.",
+    challenges: [
+      "Managing cart state in plain JavaScript and persisting it with localStorage.",
+      "Building a responsive product grid that works from mobile to desktop.",
+      "Dynamically rendering products and keeping the cart in sync in the DOM.",
+    ],
+    results: [
+      "Product catalog with browsing and filtering.",
+      "Shopping cart with localStorage persistence and a checkout flow.",
+      "Fully responsive across mobile, tablet, and desktop.",
+    ],
+    lessons:
+      "Building a store with just HTML, CSS, and JavaScript made me really understand the DOM and state management — the exact problems that frameworks solve for you.",
+    metrics: [
+      { label: "Built with", value: "Vanilla JS" },
+      { label: "Cart", value: "Persistent" },
+      { label: "UI", value: "Responsive" },
+    ],
+    // TODO: add the real repo + live demo URLs
+    links: { github: "https://github.com/abhisheksillur2003" },
+  },
+  {
     slug: "quantlens",
     title: "QuantLens",
     tagline: "A Python toolkit that turns raw stock data into readable technical analysis.",
