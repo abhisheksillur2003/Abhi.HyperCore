@@ -87,6 +87,60 @@
   --breakpoint-3xl: 120rem;
 }
 
+/*
+  ---- Light theme ----
+  Every color token is redefined here for light mode. Because all components
+  use these role tokens (bg-carbon, text-white, border-line, …) the whole UI
+  re-themes without any component changes. Higher specificity than :root so
+  order-independent.
+*/
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-void: #f7f8fb;
+  --color-black: #e9edf3;
+  --color-carbon: #ffffff;
+  --color-graphite: #eef1f5;
+  --color-midnight: #e4e9f0;
+  --color-slate-900: #d5dbe4;
+  --color-slate-800: #c2cad6;
+  --color-line: #e3e8ef;
+
+  /* Text */
+  --color-white: #0b0d13;
+  --color-cool-gray: #2b313d;
+  --color-silver: #565e6d;
+  --color-slate: #6b7382;
+  --color-muted: #9aa2b1;
+
+  /* Accent — slightly deeper for contrast on light surfaces */
+  --color-electric: #2563eb;
+  --color-azure: #0284c7;
+  --color-accent: #2f6fe0;
+
+  /* Softer elevation shadows for light surfaces */
+  --shadow-md: 0 8px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(47, 111, 224, 0.12), 0 8px 30px rgba(47, 111, 224, 0.14);
+  --shadow-glow-strong: 0 0 0 1px rgba(47, 111, 224, 0.25), 0 12px 44px rgba(47, 111, 224, 0.22);
+}
+
+/* Unlayered overrides win over @layer utilities for the custom classes. */
+:root[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+:root[data-theme="light"] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+:root[data-theme="light"] ::selection {
+  background: rgba(47, 111, 224, 0.2);
+  color: var(--color-white);
+}
+
 /* ---- Base layer ---- */
 @layer base {
   :root {
@@ -101,8 +155,23 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+    /* Remove the grey tap flash on touch devices. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Avoid the tap-delay / flash on interactive elements. */
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  label,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   html.lenis,

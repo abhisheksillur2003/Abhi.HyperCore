@@ -49,7 +49,7 @@ const item = {
 
 export function Hero() {
   return (
-    <section id="top" className="relative min-h-[100svh] overflow-hidden">
+    <section id="top" className="relative min-h-screen min-h-[100svh] overflow-hidden">
       {/* 3D / fallback background */}
       <div className="absolute inset-0">
         <HeroCanvas />
@@ -66,7 +66,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-void"
       />
 
-      <Container className="relative flex min-h-[100svh] flex-col justify-center pt-28 pb-24">
+      <Container className="relative flex min-h-screen flex-col justify-center pt-28 pb-24 min-h-[100svh]">
         <motion.div variants={container} initial="hidden" animate="visible" className="max-w-4xl">
           <motion.div variants={item}>
             <Badge dot>{site.availability}</Badge>
@@ -74,7 +74,7 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-7 font-display text-5xl leading-[0.98] font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+            className="mt-7 font-display text-[1.9rem] leading-[1.05] font-semibold tracking-tight xs:text-4xl sm:text-5xl lg:text-6xl"
           >
             <span className="mb-3 block text-2xl font-normal text-silver sm:text-3xl">
               Hi, I&apos;m {site.name.split(" ")[0]} —

@@ -97,26 +97,6 @@ export interface Certification {
   year: string;
 }
 
-/** A block of article content. Structured so real MDX can replace it later. */
-export type BlogBlock =
-  | { type: "p"; text: string }
-  | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] }
-  | { type: "code"; lang: string; code: string }
-  | { type: "quote"; text: string };
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string; // ISO date
-  tags: string[];
-  cover: string;
-  accent: string;
-  content: BlogBlock[];
-}
-
 export interface Service {
   title: string;
   description: string;

@@ -17,10 +17,9 @@ export function Footer() {
               <span className="text-gradient-accent">{site.brandParts.core}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-silver">{site.valueProp}</p>
-            <p className="mt-6 font-mono text-xs text-slate">{site.location}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10">
             <div>
               <h3 className="font-mono text-xs tracking-widest text-slate uppercase">Navigate</h3>
               <ul className="mt-4 space-y-3">
@@ -55,37 +54,12 @@ export function Footer() {
                 ))}
               </ul>
             </div>
-
-            <div>
-              <h3 className="font-mono text-xs tracking-widest text-slate uppercase">Get in touch</h3>
-              <ul className="mt-4 space-y-3">
-                <li>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="text-sm text-cool-gray transition-colors hover:text-white"
-                  >
-                    {site.email}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={site.resumeUrl}
-                    className="text-sm text-cool-gray transition-colors hover:text-white"
-                  >
-                    Download résumé
-                  </a>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-slate">
+        <div className="mt-14 border-t border-line pt-8">
+          <p className="text-center font-mono text-xs text-slate">
             © {year} {site.name}. Engineered with precision.
-          </p>
-          <p className="font-mono text-xs text-slate">
-            Built with Next.js · React · Three.js · Tailwind
           </p>
         </div>
       </Container>

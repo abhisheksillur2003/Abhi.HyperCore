@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import type { SiteConfig } from "@/types/content";
 
 /*
@@ -46,8 +46,6 @@ export const site: SiteConfig = {
       handle: "abhishek-s-illur",
       icon: Linkedin,
     },
-    { label: "Email", href: "mailto:abhisheksillur2003@gmail.com", handle: "Email", icon: Mail },
-    { label: "Phone", href: "tel:+916361962641", handle: "+91 63619 62641", icon: Phone },
   ],
 
   nav: [
@@ -56,7 +54,6 @@ export const site: SiteConfig = {
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
     { label: "Services", href: "#services" },
-    { label: "Blog", href: "#blog" },
     { label: "Contact", href: "#contact" },
   ],
 };

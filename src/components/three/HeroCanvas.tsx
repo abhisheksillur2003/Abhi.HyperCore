@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { StaticFallback } from "./StaticFallback";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useTheme } from "@/hooks/useTheme";
 
 // Lazy-load the WebGL scene: ssr disabled, only fetched client-side.
 const HeroScene = dynamic(() => import("./HeroScene"), {
@@ -19,6 +20,7 @@ const HeroScene = dynamic(() => import("./HeroScene"), {
  */
 export function HeroCanvas() {
   const reduced = usePrefersReducedMotion();
+  const { theme } = useTheme();
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -37,7 +39,7 @@ export function HeroCanvas() {
 
   return (
     <div ref={ref} className="absolute inset-0">
-      {!reduced && inView ? <HeroScene /> : <StaticFallback />}
+      {!reduced && inView ? <HeroScene theme={theme} /> : <StaticFallback />}
     </div>
   );
 }

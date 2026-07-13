@@ -25,7 +25,7 @@ export function Projects() {
                 href={`/projects/${project.slug}`}
                 className="group relative block overflow-hidden rounded-3xl border border-line bg-carbon transition-colors duration-500 hover:border-slate-800"
               >
-                <div className="grid items-stretch gap-0 lg:grid-cols-2">
+                <div className="grid grid-cols-1 items-stretch gap-0 lg:grid-cols-2">
                   {/* Media */}
                   <div
                     className={`relative aspect-[16/10] overflow-hidden lg:aspect-auto ${

@@ -9,17 +9,16 @@ import * as THREE from "three";
  * The "Hypercore" — a distorted liquid-metal core with a reflective
  * environment (built from Lightformers, so no external HDR is fetched) and
  * a surrounding particle constellation. Reacts to pointer + gentle drift.
- * All lighting is local; the scene is GPU-friendly and dpr-capped.
+ * The canvas is transparent so it adapts to the active (light/dark) theme.
  */
 
-function Core() {
+function Core({ color }: { color: string }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
     const { pointer } = state;
     if (groupRef.current) {
-      // Ease group toward pointer for parallax.
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         pointer.x * 0.5,
@@ -42,7 +41,7 @@ function Core() {
         <mesh ref={meshRef} scale={1.15}>
           <icosahedronGeometry args={[1.6, 24]} />
           <MeshDistortMaterial
-            color="#0a0c14"
+            color={color}
             roughness={0.08}
             metalness={1}
             distort={0.38}
@@ -60,7 +59,15 @@ function Core() {
   );
 }
 
-function Particles({ count = 900 }: { count?: number }) {
+function Particles({
+  count = 900,
+  color,
+  additive,
+}: {
+  count?: number;
+  color: string;
+  additive: boolean;
+}) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const positions = useMemo(() => {
@@ -90,13 +97,13 @@ function Particles({ count = 900 }: { count?: number }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.02}
-        color="#9db4ff"
+        size={additive ? 0.02 : 0.028}
+        color={color}
         sizeAttenuation
         transparent
-        opacity={0.7}
+        opacity={additive ? 0.7 : 0.55}
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={additive ? THREE.AdditiveBlending : THREE.NormalBlending}
       />
     </points>
   );
@@ -120,7 +127,11 @@ function Rig() {
   return null;
 }
 
-export default function HeroScene() {
+export default function HeroScene({ theme = "dark" }: { theme?: "dark" | "light" }) {
+  const isLight = theme === "light";
+  const coreColor = isLight ? "#aeb8ca" : "#0a0c14";
+  const particleColor = isLight ? "#5b67cf" : "#9db4ff";
+
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 42 }}
@@ -128,14 +139,13 @@ export default function HeroScene() {
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
     >
-      <color attach="background" args={["#05060a"]} />
-      <ambientLight intensity={0.4} />
+      <ambientLight intensity={isLight ? 0.7 : 0.4} />
       <pointLight position={[5, 5, 5]} intensity={40} color="#4f8cff" />
       <pointLight position={[-6, -3, -4]} intensity={30} color="#8b5cf6" />
       <spotLight position={[0, 6, 2]} angle={0.4} penumbra={1} intensity={30} color="#22d3ee" />
 
-      <Core />
-      <Particles />
+      <Core color={coreColor} />
+      <Particles key={theme} color={particleColor} additive={!isLight} />
       <Rig />
 
       {/* Reflection environment built from lightformers — no network fetch. */}

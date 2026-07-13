@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Loader2, Send } from "lucide-react";
+import { Check, Loader2, Send } from "lucide-react";
 import { site } from "@/content/site";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { Container } from "@/components/ui/Container";
@@ -15,8 +15,10 @@ import { EASE } from "@/lib/motion";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+// text-base (16px) on mobile prevents iOS from auto-zooming when a field is
+// focused; the smaller text-sm is restored from the sm breakpoint up.
 const fieldClass =
-  "w-full rounded-xl border border-line bg-black/40 px-4 py-3 text-sm text-white placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:outline-none";
+  "w-full rounded-xl border border-line bg-black/40 px-4 py-3 text-base sm:text-sm text-white placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus-visible:outline-none";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -53,50 +55,15 @@ export function Contact() {
         <div className="grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading
-              index="07"
+              index="06"
               eyebrow="Contact"
               title="Let's build something exceptional."
               description="Have a project, a role, or a hard problem in mind? I read every message."
             />
 
-            <div className="mt-10 space-y-4">
+            <div className="mt-10">
               <Reveal>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="group flex items-center justify-between rounded-2xl border border-line bg-carbon/60 p-5 transition-colors hover:border-slate-800"
-                >
-                  <div>
-                    <div className="font-mono text-xs tracking-widest text-slate uppercase">
-                      Email
-                    </div>
-                    <div className="mt-1 text-white">{site.email}</div>
-                  </div>
-                  <ArrowUpRight className="h-5 w-5 text-slate transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-line bg-carbon/60 p-5">
-                    <div className="font-mono text-xs tracking-widest text-slate uppercase">
-                      Location
-                    </div>
-                    <div className="mt-1 text-white">{site.location}</div>
-                  </div>
-                  <div className="rounded-2xl border border-line bg-carbon/60 p-5">
-                    <div className="font-mono text-xs tracking-widest text-slate uppercase">
-                      Status
-                    </div>
-                    <div className="mt-1 flex items-center gap-2 text-white">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      Available
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <div className="flex gap-2 pt-2">
+                <div className="flex gap-2">
                   {site.socials.map((social) => (
                     <a
                       key={social.label}

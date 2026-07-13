@@ -7,6 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -66,26 +67,28 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
             <Magnetic strength={0.3}>
               <Link
                 href="#contact"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-transform hover:-translate-y-0.5"
+                className="hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-transform hover:-translate-y-0.5 lg:inline-flex"
               >
                 Let&apos;s talk
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </Magnetic>
-          </div>
 
-          <button
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white lg:hidden"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <button
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white lg:hidden"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </motion.div>
       </div>
 

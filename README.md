@@ -22,9 +22,6 @@ TypeScript, Tailwind CSS v4, Framer Motion, and React Three Fiber.
   visible focus rings, and honored motion preferences.
 - **SEO-complete** — Metadata API, OpenGraph + Twitter cards, a dynamic OG image, `Person`
   JSON-LD, `sitemap.xml`, and `robots.txt`.
-- **Built-in blog** — a homepage preview plus a full `/blog` index with live search + category
-  filters, individual post pages (SSG, `BlogPosting` JSON-LD), a newsletter signup, and a
-  structured content model authored so real MDX can drop in later.
 - **Typed content layer** — all copy lives in `src/content/*`, so the site is yours in minutes.
 
 ## ✦ Tech stack
@@ -69,7 +66,6 @@ All content is centralized and strongly typed. Edit these files — layout adapt
 | `src/content/skills.ts`     | Skill categories + proficiencies                |
 | `src/content/experience.ts` | Work history + education + certifications        |
 | `src/content/services.ts`   | Services offered                                |
-| `src/content/blog.ts`       | Blog posts (structured blocks, MDX-ready)       |
 
 Every placeholder value is marked with a `TODO` comment. Also replace:
 
@@ -84,17 +80,34 @@ Colors, typography, spacing, radii, shadows, and motion easings live in
 The token structure is authored for a future light theme via `[data-theme="light"]`
 (dark ships today).
 
-## ✦ Contact form
+## ✦ Contact form → Supabase
 
 The form (`src/components/sections/Contact.tsx`) posts to `POST /api/contact`, which:
 
 1. Validates with a shared Zod schema (`src/lib/contact-schema.ts`).
 2. Drops bot submissions via a honeypot field.
-3. Sends email via [Resend](https://resend.com)'s HTTP API **if** env vars are set —
-   otherwise runs in **demo mode** (logs server-side and returns success), so the full UX
-   works with zero configuration.
+3. **Saves the submission to Supabase** (table `public.contacts`) through the REST API using
+   the publishable key, gated by Row-Level Security.
+4. Optionally also emails a copy via [Resend](https://resend.com) if those env vars are set.
+5. If neither is configured, runs in **demo mode** so the UX works with zero setup.
 
-To enable real delivery, set:
+### Supabase setup
+
+```bash
+# .env.local
+NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...   # publishable key — safe to expose
+```
+
+The `contacts` table (id, name, email, subject, message, created_at) has **RLS enabled with an
+insert-only public policy**: anyone can submit the form, but the data can only be *read* from the
+Supabase dashboard (Table Editor → `contacts`) or with the service_role key — never through the
+public API. The insert policy also validates email format and field lengths at the database layer.
+
+> Never put the `service_role` key in a `NEXT_PUBLIC_*` variable. The publishable/anon key is the
+> only key this project needs, and it is designed to be public.
+
+### Email notification (optional)
 
 ```bash
 # .env.local
@@ -112,16 +125,12 @@ src/
 │  ├─ page.tsx                # homepage — composes sections
 │  ├─ globals.css             # design tokens (@theme) + base + utilities
 │  ├─ projects/[slug]/page.tsx# deep project detail (SSG + per-page metadata)
-│  ├─ blog/page.tsx           # blog index (search + category filters)
-│  ├─ blog/[slug]/page.tsx    # blog post (SSG + BlogPosting JSON-LD)
-│  ├─ api/contact/route.ts    # validated contact endpoint (Resend-ready)
-│  ├─ api/newsletter/route.ts # newsletter signup (Resend audience-ready)
+│  ├─ api/contact/route.ts    # validated contact endpoint (Supabase + Resend)
 │  ├─ sitemap.ts · robots.ts · opengraph-image.tsx · icon.svg · not-found.tsx
 ├─ components/
 │  ├─ ui/        # Button, Badge, Tag, Container, SpotlightCard, SectionHeading
 │  ├─ layout/    # Navbar, Footer
-│  ├─ sections/  # Hero, About, Skills, Projects, Experience, Services, Blog, Contact
-│  ├─ blog/      # PostCard, PostBody, BlogIndex (search/filter), NewsletterForm
+│  ├─ sections/  # Hero, About, Skills, Projects, Experience, Services, Contact
 │  ├─ three/     # HeroCanvas (boundary), HeroScene (R3F), StaticFallback
 │  └─ motion/    # Reveal, Magnetic, ScrollProgress, CustomCursor, SmoothScroll
 ├─ content/      # typed, editable content
